@@ -1,0 +1,151 @@
+================================================================================
+PROJET D'ANALYSE DE PARTIES DE GO
+================================================================================
+
+AUTEUR : Analyseur de parties de Go
+VERSION : 1.0
+DATE : Juin 2026
+
+================================================================================
+PRESENTATION
+================================================================================
+
+Ce programme analyse des fichiers de parties de Go au format SGF pour en extraire
+des statistiques et des sequences de coups repetitives.
+
+Il a ete concu pour repondre a un besoin precis : identifier les sequences
+tactiques de 6 coups consecutifs (3 noirs + 3 blancs) qui reviennent le plus
+souvent dans un corpus de parties professionnelles.
+
+================================================================================
+INSTALLATION ET LANCEMENT
+================================================================================
+
+1. Placez vos fichiers SGF dans le dossier "data"
+
+2. Double-cliquez sur le fichier "CLIQUEZ-MOI.bat"
+
+Ce fichier se charge d'installer automatiquement toutes les dependances
+necessaires (pandas, openpyxl, matplotlib) puis de lancer le programme.
+
+Aucune installation manuelle n'est requise.
+
+Le programme genere un fichier Excel nomme "analyse_go.xlsx" dans le dossier
+"resultats". Ce fichier contient plusieurs onglets avec l'ensemble des
+resultats de l'analyse.
+
+================================================================================
+STRUCTURE DU PROJET
+================================================================================
+
+Projet_GO_avec_nouv_code/
+│
+├── CLIQUEZ-MOI.bat         Lanceur (installe les dependances et lance l'analyse)
+├── main.py                 Programme principal
+├── config.py               Parametres de configuration
+├── export_complet.py       Generation du fichier Excel
+├── echanges.py             Detection des sequences de 6 coups
+├── lecture.py              Lecture des fichiers SGF
+├── extraction.py           Extraction des coups
+├── geometrie.py            Calculs de positions sur le goban
+├── statistiques_corpus.py  Statistiques globales
+├── requirements.txt        Liste des dependances Python
+├── data/                   Dossier contenant les fichiers SGF
+└── resultats/              Dossier contenant les resultats (cree automatiquement)
+
+================================================================================
+FONCTIONNEMENT DETAILLE
+================================================================================
+
+ETAPE 1 : COLLECTE DES FICHIERS
+
+Le programme parcourt le dossier "data" et identifie tous les fichiers avec
+l'extension .sgf. Il calcule une empreinte MD5 de chaque fichier pour detecter
+et ignorer les doublons.
+
+ETAPE 2 : ANALYSE DU CORPUS
+
+Pour chaque fichier valide, le programme extrait les metadonnees :
+- Resultat de la partie (victoire Noir ou Blanc)
+- Niveau des joueurs (ex: 9p, 7p, 5d)
+- Komi (avantage points pour Blanc)
+- Nombre total de coups
+
+ETAPE 3 : EXTRACTION DES COUPS
+
+Le programme ne conserve que les 50 premiers coups de chaque partie.
+L'ouverture d'une partie de Go (appelee fuseki) se joue generalement dans les
+50-60 premiers coups.
+
+ETAPE 4 : DETECTION DES ECHANGES
+
+Un echange est une sequence de 6 coups consecutifs qui respecte trois criteres :
+- Alternance stricte (Noir, Blanc, Noir, Blanc, Noir, Blanc)
+- Proximite spatiale (les 6 coups dans une zone de rayon 7)
+- Connexion strategique
+
+ETAPE 5 : GENERATION DU FICHIER EXCEL
+
+Le fichier "analyse_go.xlsx" contient plusieurs onglets :
+- SYNTHESE : indicateurs cles
+- TOP_ECHANGES : classement des sequences les plus frequentes avec leur zone
+- LONGUEURS : distribution du nombre de coups par partie
+
+================================================================================
+PARAMETRES CONFIGURABLES
+================================================================================
+
+Le fichier config.py permet de modifier les parametres suivants :
+
+- NB_COUPS : nombre de premiers coups analyses (defaut : 50)
+- RAYON_MAX : rayon maximal de la zone couverte (defaut : 7)
+
+================================================================================
+INTERPRETATION DES RESULTATS
+================================================================================
+
+TOP_ECHANGES
+
+Les premieres lignes du classement montrent les sequences les plus jouees.
+Une frequence de 4 sur 99 parties signifie que cette sequence apparait dans
+environ 4% des parties.
+
+Les zones indiquees (Haut Droit, Centre, Bas Gauche, etc.) permettent de savoir
+ou se deroule l'echange sur le goban.
+
+LIMITES DE L'ANALYSE
+
+Ce programme analyse les 50 premiers coups seulement. Il ne couvre donc pas
+le milieu de partie ni la fin de partie.
+
+Les resultats sont representatifs du corpus fourni uniquement.
+
+================================================================================
+DEPANNAGE
+================================================================================
+
+ERREUR : "dossier 'data' introuvable"
+
+Creez un dossier nomme "data" a la racine du projet et placez-y vos fichiers SGF.
+
+ERREUR : "Aucun fichier SGF trouve"
+
+Verifiez que vos fichiers ont bien l'extension .sgf.
+
+LE FICHIER EXCEL EST VIDE
+
+Verifiez que le dossier "data" contient des fichiers SGF valides.
+
+================================================================================
+EXEMPLE DE RESULTAT
+================================================================================
+
+Rang : 1
+Frequence : 4
+Zone : Haut Droit
+Sequence SGF : B[pc] → W[pb] → B[ob] → W[qb] → B[oc] → W[re]
+
+Cette ligne signifie que la sequence a ete observee 4 fois, qu'elle se deroule
+dans le coin Haut Droit, et que les coups sont : Noir en pc, Blanc en pb, etc.
+
+================================================================================
