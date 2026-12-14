@@ -74,4 +74,4 @@ Python · pandas · openpyxl · matplotlib · Power BI · hachage MD5 · fenêtr
 
 ---
 
-👤 **Jean-Cédric Lallé** · Étudiant en BUT Science des Données · [LinkedIn](https://www.linkedin.com/in/[ton-identifiant])
+👤 **Jean-Cédric Lallé** · Étudiant en BUT Science des Données · [LinkedIn](https://www.linkedin.com/in/jeancedricclement)
